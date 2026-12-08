@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Mix – Le défi des couleurs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <canvas id="confetti"></canvas>
+
+    <!-- ============ ÉCRAN D'ACCUEIL ============ -->
+    <section id="screen-home" class="screen active">
+        <h1 class="logo">🎨 Color Mix</h1>
+        <p class="tagline">Le défi des couleurs</p>
+        <div class="menu-buttons">
+            <button id="btn-play" class="btn btn-primary">▶ Jouer</button>
+            <button id="btn-free" class="btn">🧪 Mode libre</button>
+            <button id="btn-progress" class="btn">📊 Progression</button>
+        </div>
+        <div class="rules card">
+            <h2>Comment jouer ?</h2>
+            <ul>
+                <li>🎯 Reproduce la <b>couleur cible</b> en mélangeant les couleurs disponibles.</li>
+                <li>🖌️ Chaque clic sur une couleur ajoute <b>une part</b> de celle-ci au mélange.</li>
+                <li>⚖️ La <b>proportion</b> des couleurs sélectionnées détermine le résultat.</li>
+                <li>⭐ Valide avec le <b>moins d'essais</b> possible pour gagner 3 étoiles !</li>
+            </ul>
+            <div class="mode-select">
+                <label for="mode-select">Mode de jeu :</label>
+                <select id="mode-select">
+                    <option value="defi">Défi</option>
+                    <option value="chrono">Chrono (90 s)</option>
+                    <option value="minimal">Minimaliste</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SÉLECTION DE NIVEAU ============ -->
+    <section id="screen-levels" class="screen">
+        <h2>Choisis ton niveau</h2>
+        <div id="level-grid" class="level-grid"></div>
+        <button class="btn" data-nav="home">← Accueil</button>
+    </section>
+
+    <!-- ============ ÉCRAN DE JEU ============ -->
+    <section id="screen-game" class="screen">
+        <header class="hud">
+            <button class="btn btn-sm" data-nav="home" title="Menu">🏠</button>
+            <span id="hud-level" class="chip">Niveau 1</span>
+            <span id="hud-score" class="chip">Score : 0</span>
+            <span id="hud-attempts" class="chip">Essais : ∞</span>
+            <span id="hud-parts" class="chip">0/2</span>
+            <span id="hud-timer" class="chip chip-time hidden">⏱ 90</span>
+        </header>
+
+        <main class="game-area">
+            <!-- Duel cible / mélange -->
+            <div class="duel">
+                <div class="color-box">
+                    <div id="target-color" class="swatch"></div>
+                    <span id="target-name" class="swatch-label">—</span>
+                    <span class="swatch-title">🎯 Cible</span>
+                </div>
+                <div class="color-box">
+                    <div id="mix-color" class="swatch swatch-empty"></div>
+                    <span id="mix-hex" class="swatch-label">#—</span>
+                    <span class="swatch-title">🖌️ Ton mélange</span>
+                </div>
+            </div>
+
+            <!-- Pastilles des couleurs sélectionnées -->
+            <div id="mix-pills" class="pills" aria-label="Couleurs sélectionnées"></div>
+
+            <!-- Palette -->
+            <div id="palette" class="palette"></div>
+
+            <!-- Actions -->
+            <div class="actions">
+                <button id="btn-validate" class="btn btn-primary">✔ Valider</button>
+                <button id="btn-reset" class="btn">↺ Réinitialiser</button>
+                <button id="btn-next" class="btn btn-success hidden">Défi suivant ▶</button>
+            </div>
+            <p id="message" class="message" aria-live="polite"></p>
+        </main>
+    </section>
+
+    <!-- ============ PROGRESSION ============ -->
+    <section id="screen-progress" class="screen">
+        <h2>📊 Ma progression</h2>
+        <div id="progress-list"></div>
+        <button class="btn" data-nav="home">← Accueil</button>
+    </section>
+
+    <!-- ============ MODAL RÉSULTAT ============ -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-card card">
+            <h2 id="modal-title">Défi réussi !</h2>
+            <div id="modal-stars">⭐⭐⭐</div>
+            <ul id="modal-stats"></ul>
+            <div class="modal-actions">
+                <button id="modal-retry" class="btn">↺ Rejouer</button>
+                <button id="modal-next" class="btn btn-primary">Continuer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
